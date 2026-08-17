@@ -1,0 +1,37 @@
+project_id,employee_id,role,allocation_pct
+P001,E001,Project Manager,20
+P001,E003,Data Scientist,60
+P001,E004,Data Analyst,80
+P002,E009,Project Manager,20
+P002,E010,Cloud Architect,40
+P002,E012,Data Engineer,70
+P003,E001,Project Manager,20
+P003,E002,Lead Data Scientist,80
+P003,E014,ML Engineer,80
+P004,E006,Project Manager,30
+P004,E007,Senior Consultant,70
+P004,E008,Consultant,60
+P005,E009,Project Manager,20
+P005,E010,Cloud Architect,90
+P005,E013,Cloud Engineer,80
+P006,E001,Project Manager,20
+P006,E003,Data Scientist,60
+P006,E004,Data Analyst,70
+P007,E006,Project Manager,20
+P007,E007,Senior Consultant,60
+P007,E015,Business Analyst,60
+P008,E001,Project Manager,20
+P008,E002,Lead Data Scientist,70
+P008,E014,ML Engineer,80
+P009,E009,Project Manager,20
+P009,E010,Cloud Architect,60
+P009,E012,Data Engineer,60
+P010,E001,Project Manager,20
+P010,E003,Data Scientist,60
+P010,E012,Data Engineer,70
+P011,E006,Project Manager,20
+P011,E007,Senior Consultant,60
+P011,E015,Business Analyst,60
+P012,E001,Project Manager,20
+P012,E002,Lead Data Scientist,70
+P012,E014,ML Engineer,80

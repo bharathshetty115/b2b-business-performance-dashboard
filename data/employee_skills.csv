@@ -1,0 +1,55 @@
+employee_id,skill,skill_level,years_using_skill
+E001,Leadership,Expert,8
+E001,Client Management,Expert,8
+E001,Data Strategy,Expert,7
+E002,Python,Expert,6
+E002,SQL,Expert,7
+E002,Machine Learning,Expert,5
+E002,Statistics,Advanced,6
+E002,Power BI,Advanced,4
+E003,Python,Advanced,5
+E003,Machine Learning,Advanced,4
+E003,SQL,Advanced,5
+E003,Statistics,Advanced,4
+
+E004,Python,Advanced,3
+E004,SQL,Advanced,3
+E004,Power BI,Intermediate,2
+E005,Python,Intermediate,2
+E005,Excel,Advanced,2
+E005,Power BI,Intermediate,1
+E006,Leadership,Expert,10
+E006,Client Management,Expert,10
+E006,Process Improvement,Expert,9
+E007,Consulting,Expert,7
+E007,Process Improvement,Advanced,6
+E007,Business Strategy,Advanced,5
+E008,Consulting,Advanced,5
+E008,Market Research,Advanced,4
+E008,Business Analysis,Advanced,4
+E009,Technology Strategy,Expert,9
+E009,Cloud Architecture,Expert,9
+E009,AWS,Expert,8
+E009,Azure,Advanced,6
+E010,Cloud Architecture,Expert,7
+E010,AWS,Expert,7
+E010,Azure,Advanced,5
+E010,DevOps,Advanced,5
+E011,Python,Advanced,5
+E011,Java,Advanced,5
+E011,AWS,Intermediate,3
+E011,Software Engineering,Expert,5
+E012,Python,Advanced,4
+E012,SQL,Advanced,4
+E012,ETL,Advanced,3
+E012,Data Engineering,Advanced,4
+E013,AWS,Advanced,3
+E013,Azure,Intermediate,2
+E013,DevOps,Intermediate,2
+E014,Python,Advanced,4
+E014,Machine Learning,Advanced,4
+E014,Deep Learning,Advanced,3
+E014,NLP,Intermediate,2
+E015,Excel,Advanced,3
+E015,SQL,Intermediate,2
+E015,Business Analysis,Advanced,3

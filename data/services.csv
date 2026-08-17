@@ -1,0 +1,7 @@
+service_id,service_name,service_category
+S001,Data Analytics,Analytics
+S002,BI Dashboard,Business Intelligence
+S003,AI & Machine Learning,Artificial Intelligence
+S004,Process Consulting,Consulting
+S005,Cloud Services,Technology
+S006,Market Research,Consulting

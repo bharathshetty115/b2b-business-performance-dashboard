@@ -1,0 +1,16 @@
+employee_id,employee_name,job_title,team,manager_id,location,years_experience,performance_score
+E001,Aisha Khan,Analytics Director,Analytics,,Mumbai,10,92
+E002,Arjun Sharma,Senior Data Scientist,Analytics,E001,Bangalore,7,95
+E003,Neha Patel,Data Scientist,Analytics,E001,Mumbai,5,91
+E004,Rohan Gupta,Data Analyst,Analytics,E002,Delhi,3,87
+E005,Priya Singh,Junior Data Analyst,Analytics,E002,Bangalore,2,84
+E006,David Thomas,Consulting Director,Consulting,,London,12,93
+E007,Emily Wilson,Senior Consultant,Consulting,E006,London,8,90
+E008,Michael Brown,Consultant,Consulting,E006,Manchester,5,86
+E009,Rahul Mehta,Technology Director,Technology,,Bangalore,11,94
+E010,Sneha Iyer,Cloud Architect,Technology,E009,Hyderabad,8,92
+E011,Daniel Smith,Software Engineer,Technology,E009,London,5,88
+E012,Kavya Rao,Data Engineer,Technology,E009,Bangalore,4,90
+E013,James Anderson,Cloud Engineer,Technology,E010,Manchester,3,85
+E014,Ananya Verma,ML Engineer,Analytics,E003,Delhi,4,93
+E015,Robert Taylor,Business Analyst,Consulting,E007,London,3,89

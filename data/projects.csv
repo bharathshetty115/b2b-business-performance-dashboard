@@ -1,0 +1,13 @@
+project_id,project_name,client_id,service_id,team,project_manager,status,revenue,cost,start_date,end_date,completion_pct
+P001,Sales Analytics,C001,S001,Analytics,Aisha Khan,Completed,4500000,2500000,2025-04-01,2025-07-31,100
+P002,Finance Dashboard,C002,S002,Technology,Rahul Mehta,Completed,3800000,1900000,2025-05-01,2025-09-30,100
+P003,AI Forecasting,C003,S003,Analytics,Aisha Khan,Completed,6200000,3100000,2025-06-01,2026-02-28,100
+P004,Process Optimization,C001,S004,Consulting,David Thomas,Completed,2800000,1700000,2025-04-15,2025-08-31,100
+P005,Cloud Migration,C004,S005,Technology,Rahul Mehta,Completed,7200000,4800000,2025-07-01,2026-01-31,100
+P006,Customer Analytics,C005,S001,Analytics,Aisha Khan,Completed,5100000,2400000,2025-08-01,2026-03-15,100
+P007,Market Research,C001,S006,Consulting,David Thomas,Completed,1900000,1100000,2025-09-01,2025-12-31,100
+P008,AI Recommendation,C003,S003,Analytics,Aisha Khan,Completed,5800000,2600000,2025-10-01,2026-03-31,100
+P009,Telecom Dashboard,C006,S002,Technology,Rahul Mehta,Completed,3300000,1800000,2025-10-15,2026-02-28,100
+P010,Supply Chain Analytics,C004,S001,Analytics,Aisha Khan,In Progress,4700000,2500000,2025-11-01,2026-09-30,72
+P011,Energy Consulting,C001,S004,Consulting,David Thomas,In Progress,3500000,2100000,2025-12-01,2026-08-31,81
+P012,Healthcare AI,C005,S003,Analytics,Aisha Khan,In Progress,4900000,2300000,2026-01-01,2026-10-31,64

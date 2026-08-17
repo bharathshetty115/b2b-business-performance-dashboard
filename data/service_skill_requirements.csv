@@ -1,0 +1,22 @@
+service_id,skill,required_level
+S001,Python,Advanced
+S001,SQL,Advanced
+S001,Statistics,Advanced
+S001,Data Analysis,Intermediate
+S002,SQL,Advanced
+S002,Power BI,Advanced
+S002,Excel,Intermediate
+S003,Python,Advanced
+S003,Machine Learning,Advanced
+S003,Statistics,Advanced
+S003,Deep Learning,Intermediate
+S004,Consulting,Advanced
+S004,Process Improvement,Advanced
+S004,Business Strategy,Advanced
+S005,Cloud Architecture,Advanced
+S005,AWS,Advanced
+S005,Azure,Intermediate
+S005,DevOps,Intermediate
+S006,Market Research,Advanced
+S006,Business Analysis,Advanced
+S006,Consulting,Intermediate

@@ -1,0 +1,9 @@
+client_id,client_name,industry,region,account_manager,status
+C001,ABC Corp,Manufacturing,India,Aisha Khan,Active
+C002,XYZ Ltd,Financial Services,India,Rahul Mehta,Active
+C003,PQR Industries,Retail,India,Aisha Khan,Active
+C004,GlobalTech,Technology,Global,Rahul Mehta,Active
+C005,HealthPlus,Healthcare,India,Aisha Khan,Active
+C006,TelecomOne,Telecommunications,UK,Rahul Mehta,Active
+C007,OldClient Ltd,Manufacturing,UK,David Thomas,Dormant
+C008,Legacy Systems,Technology,Europe,Rahul Mehta,Dormant
