@@ -16,7 +16,194 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+# ============================================================
+# STRATUM EXECUTIVE DESIGN SYSTEM
+# ============================================================
 
+st.markdown(
+    """
+    <style>
+
+    /* --------------------------------------------------------
+       GLOBAL
+    -------------------------------------------------------- */
+
+    .stApp {
+        background:
+            radial-gradient(
+                circle at 85% 10%,
+                rgba(70, 90, 120, 0.10),
+                transparent 30%
+            ),
+            #f6f8fb;
+    }
+
+    /* --------------------------------------------------------
+       MAIN CONTENT
+    -------------------------------------------------------- */
+
+    .main .block-container {
+        padding-top: 2rem;
+        padding-left: 3rem;
+        padding-right: 3rem;
+        padding-bottom: 4rem;
+        max-width: 1500px;
+    }
+
+    /* --------------------------------------------------------
+       SIDEBAR
+    -------------------------------------------------------- */
+
+    section[data-testid="stSidebar"] {
+        background:
+            linear-gradient(
+                180deg,
+                #111827 0%,
+                #172033 100%
+            );
+    }
+
+    section[data-testid="stSidebar"] * {
+        color: #f8fafc;
+    }
+
+    section[data-testid="stSidebar"] .stRadio label {
+        border-radius: 10px;
+        padding: 0.55rem 0.75rem;
+        transition: all 0.2s ease;
+    }
+
+    section[data-testid="stSidebar"] .stRadio label:hover {
+        background: rgba(255,255,255,0.08);
+        transform: translateX(3px);
+    }
+
+    /* --------------------------------------------------------
+       HEADINGS
+    -------------------------------------------------------- */
+
+    h1 {
+        font-size: 2.6rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.04em;
+    }
+
+    h2 {
+        font-weight: 650 !important;
+        letter-spacing: -0.025em;
+    }
+
+    h3 {
+        font-weight: 600 !important;
+    }
+
+    /* --------------------------------------------------------
+       KPI METRICS
+    -------------------------------------------------------- */
+
+    div[data-testid="stMetric"] {
+        background: rgba(255,255,255,0.88);
+        border: 1px solid rgba(15,23,42,0.07);
+        border-radius: 16px;
+        padding: 1.25rem 1.4rem;
+        box-shadow:
+            0 8px 25px rgba(15,23,42,0.06);
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    div[data-testid="stMetric"]:hover {
+        transform: translateY(-3px);
+        box-shadow:
+            0 14px 35px rgba(15,23,42,0.10);
+    }
+
+    div[data-testid="stMetricLabel"] {
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    div[data-testid="stMetricValue"] {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    /* --------------------------------------------------------
+       DATAFRAMES
+    -------------------------------------------------------- */
+
+    div[data-testid="stDataFrame"] {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(15,23,42,0.07);
+    }
+
+    /* --------------------------------------------------------
+       BUTTONS
+    -------------------------------------------------------- */
+
+    .stButton > button {
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.55rem 1.2rem;
+        transition: all 0.2s ease;
+    }
+
+    .stButton > button:hover {
+        transform: translateY(-2px);
+    }
+
+    /* --------------------------------------------------------
+       INSIGHT CARDS
+    -------------------------------------------------------- */
+
+    .stratum-insight {
+        background: rgba(255,255,255,0.90);
+        border: 1px solid rgba(15,23,42,0.07);
+        border-left: 4px solid #334155;
+        border-radius: 12px;
+        padding: 1rem 1.2rem;
+        margin-bottom: 0.75rem;
+        box-shadow:
+            0 5px 18px rgba(15,23,42,0.05);
+    }
+
+    /* --------------------------------------------------------
+       BRAND HEADER
+    -------------------------------------------------------- */
+
+    .stratum-brand {
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        color: #64748b;
+        text-transform: uppercase;
+        margin-bottom: 0.3rem;
+    }
+
+    .stratum-subtitle {
+        color: #64748b;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* --------------------------------------------------------
+       DIVIDERS
+    -------------------------------------------------------- */
+
+    hr {
+        border: none;
+        border-top: 1px solid rgba(15,23,42,0.08);
+        margin: 1.5rem 0;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 # ============================================================
 # PATHS & CONSTANTS
@@ -2723,8 +2910,16 @@ elif page == "AI Presenter":
             try:
                 presenter = ManagementPresentation()
 
-                output_file = (
-                    presenter.generate_test_presentation()
+                output_file = presenter.generate_management_presentation(
+                    financial=analytics.financial_summary(),
+                    revenue_year=analytics.revenue_by_year(),
+                    services=analytics.profitability_by_service(),
+                    clients=analytics.client_summary(),
+                    teams=analytics.team_performance(),
+                    employees=data.employees,
+                    projects=analytics.project_summary(),
+                    insights=insight_engine.generate_insights(),
+                    presentation_type=presentation_type,
                 )
 
                 st.success(
@@ -2736,7 +2931,7 @@ elif page == "AI Presenter":
                     data=output_file.read_bytes(),
                     file_name=output_file.name,
                     mime="application/vnd.openxmlformats-officedocument.presentationml.presentation",
-                )
+         sed -n '1,260p' presenter.py       )
 
             except Exception as error:
                 st.error(
