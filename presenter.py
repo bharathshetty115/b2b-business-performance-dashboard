@@ -2,6 +2,7 @@ from pathlib import Path
 from datetime import datetime
 import subprocess
 import sys
+import shutil
 from tempfile import TemporaryDirectory
 
 from pptx import Presentation
@@ -1039,13 +1040,6 @@ class ManagementPresentation:
     ):
         """Generate a polished executive voice brief without a PowerPoint."""
 
-        try:
-            import pyttsx3
-        except ImportError as error:
-            raise RuntimeError(
-                "Speech synthesis requires the 'pyttsx3' package."
-            ) from error
-
         revenue = financial.get("revenue", 0)
         profit = financial.get("profit", 0)
         margin = financial.get("margin", 0)
@@ -1178,33 +1172,64 @@ class ManagementPresentation:
 
         with TemporaryDirectory() as temporary_directory:
             temporary_audio = Path(temporary_directory) / "voice.wav"
-            synthesis_code = (
-                "import sys, pyttsx3;"
-                "engine = pyttsx3.init();"
-                "voices = engine.getProperty('voices');"
-                "voice = next((v for v in voices if 'Hazel' in v.name), voices[0]);"
-                "engine.setProperty('voice', voice.id);"
-                "engine.setProperty('volume', 0.90);"
-                "engine.setProperty('rate', 145);"
-                "engine.save_to_file(sys.argv[1], sys.argv[2]);"
-                "engine.setProperty('rate', 185);"
-                "engine.save_to_file(sys.argv[3], sys.argv[2]);"
-                "engine.runAndWait()"
+            voice_script = (
+                opening
+                + " "
+                + " ".join(sections)
+                + " "
+                + closing
             )
-            result = subprocess.run(
-                [
-                    sys.executable,
-                    "-c",
-                    synthesis_code,
-                    opening + " " + " ".join(sections),
-                    str(temporary_audio),
-                    closing,
-                ],
-                capture_output=True,
-                text=True,
-                timeout=90,
-                check=False,
-            )
+            espeak_ng = shutil.which("espeak-ng")
+
+            if espeak_ng:
+                result = subprocess.run(
+                    [
+                        espeak_ng,
+                        "-w",
+                        str(temporary_audio),
+                        "-s",
+                        "145",
+                        "-v",
+                        "en-us",
+                        voice_script,
+                    ],
+                    capture_output=True,
+                    text=True,
+                    timeout=90,
+                    check=False,
+                )
+            else:
+                try:
+                    import pyttsx3
+                except ImportError as error:
+                    raise RuntimeError(
+                        "Speech synthesis requires the 'pyttsx3' package."
+                    ) from error
+
+                synthesis_code = (
+                    "import sys, pyttsx3;"
+                    "engine = pyttsx3.init();"
+                    "voices = engine.getProperty('voices');"
+                    "voice = next((v for v in voices if 'Hazel' in v.name), voices[0]);"
+                    "engine.setProperty('voice', voice.id);"
+                    "engine.setProperty('volume', 0.90);"
+                    "engine.setProperty('rate', 145);"
+                    "engine.save_to_file(sys.argv[1], sys.argv[2]);"
+                    "engine.runAndWait()"
+                )
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        "-c",
+                        synthesis_code,
+                        voice_script,
+                        str(temporary_audio),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    timeout=90,
+                    check=False,
+                )
 
             if result.returncode != 0:
                 raise RuntimeError(
