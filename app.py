@@ -67,6 +67,17 @@ st.markdown(
         color: #f8fafc;
     }
 
+    section[data-testid="stSidebar"] [data-testid="stAlert"],
+    section[data-testid="stSidebar"] [data-testid="stAlertContainer"] {
+        background: #1e293b !important;
+        border: 1px solid #475569 !important;
+    }
+
+    section[data-testid="stSidebar"] [data-testid="stAlert"] *,
+    section[data-testid="stSidebar"] [data-testid="stAlertContainer"] * {
+        color: #f8fafc !important;
+    }
+
     section[data-testid="stSidebar"] .stRadio label {
         border-radius: 10px;
         padding: 0.55rem 0.75rem;
@@ -2802,46 +2813,6 @@ elif page == "AI Presenter":
 
     st.title("🎤 Stratum AI Presenter")
 
-    st.markdown(
-        """
-        ### Turn business intelligence into an executive presentation
-
-        Stratum analyzes your business performance and prepares an
-        executive-ready presentation for management review.
-        """
-    )
-
-    st.divider()
-
-    # --------------------------------------------------------
-    # PRESENTATION SETTINGS
-    # --------------------------------------------------------
-
-    st.subheader("Presentation Settings")
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-
-        presentation_type = st.selectbox(
-            "Presentation Type",
-            [
-                "Executive Annual Review",
-                "Detailed Business Review",
-                "Leadership Brief",
-            ],
-        )
-
-    with col2:
-
-        reporting_period = st.selectbox(
-            "Reporting Period",
-            [
-                "FY 2025-26",
-                "All Available Data",
-            ],
-        )
-
     st.divider()
 
     # --------------------------------------------------------
@@ -2883,26 +2854,16 @@ elif page == "AI Presenter":
             value=True,
         )
 
-        include_speaker_notes = st.checkbox(
-            "Speaker Notes",
-            value=True,
-        )
-
     st.divider()
 
     # --------------------------------------------------------
     # GENERATE PRESENTATION
     # --------------------------------------------------------
 
-    st.subheader("Generate Presentation")
-
-    st.write(
-        "Select your presentation preferences and generate "
-        "an executive-ready PowerPoint."
-    )
+    st.subheader("Generate Executive Voice")
 
     if st.button(
-        "🎤 Generate Stratum Presentation",
+        "🎤 Generate Executive Voice",
         type="primary",
         use_container_width=True,
     ):
@@ -2910,7 +2871,7 @@ elif page == "AI Presenter":
             try:
                 presenter = ManagementPresentation()
 
-                output_file = presenter.generate_management_presentation(
+                presenter.generate_voice_presentation(
                     financial=analytics.financial_summary(),
                     revenue_year=analytics.revenue_by_year(),
                     services=analytics.profitability_by_service(),
@@ -2919,19 +2880,24 @@ elif page == "AI Presenter":
                     employees=data.employees,
                     projects=analytics.project_summary(),
                     insights=insight_engine.generate_insights(),
-                    presentation_type=presentation_type,
+                    presentation_type="Executive Annual Review",
+                    include_financials=include_financials,
+                    include_services=include_services,
+                    include_clients=include_clients,
+                    include_workforce=include_workforce,
+                    include_recommendations=include_recommendations,
                 )
 
                 st.success(
-                    "Your Stratum presentation has been generated successfully!"
+                    "Your executive voice briefing has been generated."
                 )
 
-                st.download_button(
-                    label="⬇️ Download PowerPoint",
-                    data=output_file.read_bytes(),
-                    file_name=output_file.name,
-                    mime="application/vnd.openxmlformats-officedocument.presentationml.presentation",
-         sed -n '1,260p' presenter.py       )
+                if presenter.highlight_audio_file:
+                    st.caption("Executive AI voice briefing")
+                    st.audio(
+                        presenter.highlight_audio_file.read_bytes(),
+                        format="audio/wav",
+                    )
 
             except Exception as error:
                 st.error(
