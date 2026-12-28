@@ -1,11 +1,104 @@
+import json
 from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from streamlit.components.v1 import html as st_html
 
 from presenter import ManagementPresentation
+
+
+def render_executive_voice(script):
+    """Render browser speech synthesis with a calm executive voice."""
+
+    script_json = json.dumps(script).replace("</", "<\\/")
+    st_html(
+        f"""
+        <div style="font-family: Arial, sans-serif; padding: 12px;">
+            <button id="play" style="
+                background: #0f766e;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 18px;
+                font-size: 15px;
+                cursor: pointer;
+            ">Play executive briefing</button>
+            <button id="stop" style="
+                background: #334155;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 18px;
+                margin-left: 8px;
+                font-size: 15px;
+                cursor: pointer;
+            ">Stop</button>
+            <p id="status" style="color: #475569; margin-top: 10px;">
+                Browser voice synthesis
+            </p>
+        </div>
+        <script>
+            const script = {script_json};
+            const playButton = document.getElementById("play");
+            const stopButton = document.getElementById("stop");
+            const status = document.getElementById("status");
+
+            function preferredVoice() {{
+                const voices = window.speechSynthesis.getVoices();
+                const preferredNames = [
+                    "Aria",
+                    "Guy",
+                    "Christopher",
+                    "Jenny",
+                    "Samantha",
+                    "Google US English"
+                ];
+
+                for (const name of preferredNames) {{
+                    const voice = voices.find(
+                        item => item.name.includes(name)
+                    );
+                    if (voice) return voice;
+                }}
+
+                return voices.find(item => item.lang.startsWith("en"))
+                    || voices[0]
+                    || null;
+            }}
+
+            function playBriefing() {{
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(script);
+                utterance.voice = preferredVoice();
+                utterance.rate = 0.92;
+                utterance.pitch = 0.96;
+                utterance.volume = 1;
+                utterance.onstart = () => {{
+                    status.textContent = "Playing executive briefing...";
+                }};
+                utterance.onend = () => {{
+                    status.textContent = "Executive briefing complete.";
+                }};
+                utterance.onerror = event => {{
+                    status.textContent =
+                        "Voice playback is unavailable on this browser.";
+                    console.error(event);
+                }};
+                window.speechSynthesis.speak(utterance);
+            }}
+
+            playButton.addEventListener("click", playBriefing);
+            stopButton.addEventListener("click", () => {{
+                window.speechSynthesis.cancel();
+                status.textContent = "Voice playback stopped.";
+            }});
+        </script>
+        """,
+        height=110,
+    )
 # ============================================================
 # CONFIGURATION
 # ============================================================
@@ -2871,7 +2964,7 @@ elif page == "AI Presenter":
             try:
                 presenter = ManagementPresentation()
 
-                presenter.generate_voice_presentation(
+                voice_script = presenter.generate_voice_presentation(
                     financial=analytics.financial_summary(),
                     revenue_year=analytics.revenue_by_year(),
                     services=analytics.profitability_by_service(),
@@ -2892,12 +2985,8 @@ elif page == "AI Presenter":
                     "Your executive voice briefing has been generated."
                 )
 
-                if presenter.highlight_audio_file:
-                    st.caption("Executive AI voice briefing")
-                    st.audio(
-                        presenter.highlight_audio_file.read_bytes(),
-                        format="audio/wav",
-                    )
+                st.caption("Executive AI voice briefing")
+                render_executive_voice(voice_script)
 
             except Exception as error:
                 st.error(

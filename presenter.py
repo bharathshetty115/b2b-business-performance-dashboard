@@ -2,7 +2,6 @@ from pathlib import Path
 from datetime import datetime
 import subprocess
 import sys
-import shutil
 from tempfile import TemporaryDirectory
 
 from pptx import Presentation
@@ -1046,50 +1045,87 @@ class ManagementPresentation:
 
         opening = (
             f"Good day. This is your Stratum {presentation_type}. "
-            "I will provide a concise executive briefing based on the "
-            "latest available business data."
+            "The purpose of this briefing is to separate the strongest "
+            "business takeaways from the details management should monitor."
         )
 
         sections = []
 
         if include_financials:
+            if margin < 8:
+                financial_nuance = (
+                    "The margin is low and deserves immediate management "
+                    "attention."
+                )
+            elif margin < 15:
+                financial_nuance = (
+                    "The margin is positive, but there is room to improve "
+                    "the quality and consistency of profit."
+                )
+            else:
+                financial_nuance = (
+                    "The margin is healthy, but management should protect "
+                    "it as the business scales."
+                )
+
             sections.append(
-                f"Executive financial overview. "
+                "Executive financial takeaway. "
                 f"Revenue is {self.money(revenue)}, "
                 f"profit is {self.money(profit)}, "
-                f"and the profit margin is {margin:.1f} percent."
+                f"and the profit margin is {margin:.1f} percent. "
+                f"{financial_nuance}"
             )
 
             if not revenue_year.empty:
                 latest = revenue_year.iloc[-1]
                 sections.append(
-                    f"The latest reported revenue is "
-                    f"{self.money(latest['revenue'])}."
+                    "The latest revenue reading is "
+                    f"{self.money(latest['revenue'])}. "
+                    "Management should compare this movement with costs "
+                    "before concluding that growth is translating into "
+                    "higher-quality profit."
                 )
 
         if include_services and not services.empty:
             top_service = services.iloc[0]
             sections.append(
-                f"Service performance. "
+                "Service performance takeaway. "
                 f"{top_service['service_name']} is the strongest service "
                 f"by profit, with approximately "
                 f"{self.money(top_service['profit'])} in profit "
-                f"and a {top_service['profit_margin']:.1f} percent margin."
+                f"and a {top_service['profit_margin']:.1f} percent margin. "
+                "The important nuance is that the strongest service should "
+                "be scaled selectively, while protecting delivery capacity "
+                "and margin."
             )
 
         if include_clients and not clients.empty:
             top_client = clients.iloc[0]
             sections.append(
-                f"Client performance. "
+                "Client performance takeaway. "
                 f"{top_client['client_name']} is the largest client by "
                 f"revenue, contributing approximately "
-                f"{self.money(top_client['revenue'])}."
+                f"{self.money(top_client['revenue'])}. "
             )
+
+            if revenue > 0:
+                client_share = (
+                    float(top_client['revenue']) / float(revenue) * 100
+                )
+                sections.append(
+                    f"This client represents approximately "
+                    f"{client_share:.1f} percent of reported revenue. "
+                    "Management should assess concentration risk and avoid "
+                    "depending too heavily on a single relationship."
+                )
 
         if include_workforce:
             sections.append(
-                f"Workforce overview. "
-                f"The available dataset includes {len(employees)} employees."
+                "Workforce takeaway. "
+                f"The available dataset includes {len(employees)} employees. "
+                "The management nuance is to balance capacity with "
+                "performance, rather than treating headcount alone as "
+                "a measure of readiness."
             )
 
             if not teams.empty:
@@ -1097,7 +1133,9 @@ class ManagementPresentation:
                 sections.append(
                     f"{best_team['team']} has the highest average "
                     f"employee performance score at "
-                    f"{best_team['average_performance']:.1f}."
+                    f"{best_team['average_performance']:.1f}. "
+                    "Management should examine what this team does well and "
+                    "apply those practices across the wider organization."
                 )
 
         if not projects.empty:
@@ -1105,14 +1143,17 @@ class ManagementPresentation:
                 projects["status"].astype(str).str.lower().eq("in progress")
             ] if "status" in projects.columns else projects.iloc[0:0]
             sections.append(
-                f"Project portfolio. "
+                "Project portfolio takeaway. "
                 f"There are {len(projects)} projects, "
-                f"including {len(active)} currently in progress."
+                f"including {len(active)} currently in progress. "
+                "Management attention should focus on the active portfolio "
+                "because current workloads may constrain delivery capacity "
+                "and future growth."
             )
 
         if insights:
             sections.append(
-                "Management insight. "
+                "Broader management insight. "
                 + str(insights[0]).replace("**", "")
             )
 
@@ -1136,13 +1177,14 @@ class ManagementPresentation:
 
             if recommendations:
                 sections.append(
-                    "Management priorities. "
+                    "Management priorities to act on. "
                     + ", ".join(recommendations)
-                    + "."
+                    + ". These priorities should be sequenced around "
+                    "capacity, margin protection, and measurable outcomes."
                 )
 
         closing = (
-            "Key details to remember. "
+            "Three points to remember. "
             f"Revenue {self.money(revenue)}. "
             f"Profit {self.money(profit)}. "
             f"Margin {margin:.1f} percent. "
@@ -1160,87 +1202,19 @@ class ManagementPresentation:
                 f"{clients.iloc[0]['client_name']}. "
             )
 
-        closing += "That concludes this executive briefing."
-
-        output_directory = Path("generated_reports")
-        output_directory.mkdir(parents=True, exist_ok=True)
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        audio_file = (
-            output_directory
-            / f"stratum_executive_voice_{timestamp}.wav"
+        closing += (
+            "Keep the discussion focused on the few actions that improve "
+            "profit quality, delivery capacity, and sustainable growth."
         )
 
-        with TemporaryDirectory() as temporary_directory:
-            temporary_audio = Path(temporary_directory) / "voice.wav"
-            voice_script = (
-                opening
-                + " "
-                + " ".join(sections)
-                + " "
-                + closing
-            )
-            espeak_ng = shutil.which("espeak-ng")
-
-            if espeak_ng:
-                result = subprocess.run(
-                    [
-                        espeak_ng,
-                        "-w",
-                        str(temporary_audio),
-                        "-s",
-                        "145",
-                        "-v",
-                        "en-us",
-                        voice_script,
-                    ],
-                    capture_output=True,
-                    text=True,
-                    timeout=90,
-                    check=False,
-                )
-            else:
-                try:
-                    import pyttsx3
-                except ImportError as error:
-                    raise RuntimeError(
-                        "Speech synthesis requires the 'pyttsx3' package."
-                    ) from error
-
-                synthesis_code = (
-                    "import sys, pyttsx3;"
-                    "engine = pyttsx3.init();"
-                    "voices = engine.getProperty('voices');"
-                    "voice = next((v for v in voices if 'Hazel' in v.name), voices[0]);"
-                    "engine.setProperty('voice', voice.id);"
-                    "engine.setProperty('volume', 0.90);"
-                    "engine.setProperty('rate', 145);"
-                    "engine.save_to_file(sys.argv[1], sys.argv[2]);"
-                    "engine.runAndWait()"
-                )
-                result = subprocess.run(
-                    [
-                        sys.executable,
-                        "-c",
-                        synthesis_code,
-                        voice_script,
-                        str(temporary_audio),
-                    ],
-                    capture_output=True,
-                    text=True,
-                    timeout=90,
-                    check=False,
-                )
-
-            if result.returncode != 0:
-                raise RuntimeError(
-                    "Executive voice synthesis failed: "
-                    f"{result.stderr.strip()}"
-                )
-
-            audio_file.write_bytes(temporary_audio.read_bytes())
-
-        self.highlight_audio_file = audio_file
-        return audio_file
+        self.voice_script = (
+            opening
+            + " "
+            + " ".join(sections)
+            + " "
+            + closing
+        )
+        return self.voice_script
 
     # ============================================================
     # FORMATTING
